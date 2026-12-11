@@ -3,6 +3,7 @@
 namespace Anper\RussianId\Tests;
 
 use Anper\RussianId\Rs;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class RsTest extends TestCase
@@ -10,14 +11,14 @@ class RsTest extends TestCase
     public const BIK = '044030653';
     public const RS = '40702810955230165464';
 
-    public function validRsProvider(): array
+    public static function validRsProvider(): array
     {
         return [
             [static::BIK, static::RS],
         ];
     }
 
-    public function invalidRsProvider(): array
+    public static function invalidRsProvider(): array
     {
         return [
             ['0', static::RS],
@@ -34,6 +35,7 @@ class RsTest extends TestCase
     /**
      * @dataProvider validRsProvider
      */
+    #[DataProvider('validRsProvider')]
     public function testValid($bik, $rs): void
     {
         $this->assertTrue((new Rs())->__invoke($bik, $rs));
@@ -42,6 +44,7 @@ class RsTest extends TestCase
     /**
      * @dataProvider invalidRsProvider
      */
+    #[DataProvider('invalidRsProvider')]
     public function testInvalid($bik, $rs): void
     {
         $this->assertFalse((new Rs())->__invoke($bik, $rs));

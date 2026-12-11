@@ -3,11 +3,12 @@
 namespace Anper\RussianId\Tests;
 
 use Anper\RussianId\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ValidatorTest extends TestCase
 {
-    public function validProvider(): array
+    public static function validProvider(): array
     {
         return [
             ['isBik', ['044030653']],
@@ -27,7 +28,7 @@ class ValidatorTest extends TestCase
         ];
     }
 
-    public function invalidProvider(): array
+    public static function invalidProvider(): array
     {
         return [
             ['isBik', ['0']],
@@ -52,6 +53,7 @@ class ValidatorTest extends TestCase
     /**
      * @dataProvider validProvider
      */
+    #[DataProvider('validProvider')]
     public function testValid(string $method, array $args): void
     {
         $this->assertTrue(\call_user_func_array([Validator::class, $method], $args));
@@ -60,6 +62,7 @@ class ValidatorTest extends TestCase
     /**
      * @dataProvider invalidProvider
      */
+    #[DataProvider('invalidProvider')]
     public function testInvalid(string $method, array $args): void
     {
         $this->assertFalse(\call_user_func_array([Validator::class, $method], $args));

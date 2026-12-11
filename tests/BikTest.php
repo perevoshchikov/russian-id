@@ -3,11 +3,12 @@
 namespace Anper\RussianId\Tests;
 
 use Anper\RussianId\Bik;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class BikTest extends TestCase
 {
-    public function invalidKppProvider(): array
+    public static function invalidKppProvider(): array
     {
         return [
             ['04452522a'],
@@ -22,7 +23,7 @@ class BikTest extends TestCase
         ];
     }
 
-    public function validKppProvider(): array
+    public static function validKppProvider(): array
     {
         return [
             ['044525225'],
@@ -33,6 +34,7 @@ class BikTest extends TestCase
     /**
      * @dataProvider invalidKppProvider
      */
+    #[DataProvider('invalidKppProvider')]
     public function testInvalid($value): void
     {
         $this->assertFalse((new Bik())->__invoke($value));
@@ -41,6 +43,7 @@ class BikTest extends TestCase
     /**
      * @dataProvider validKppProvider
      */
+    #[DataProvider('validKppProvider')]
     public function testValidKpp($value): void
     {
         $this->assertTrue((new Bik())->__invoke($value));
