@@ -20,7 +20,7 @@
 ## Install
 
 ``` bash
-$ composer require anper/russian-id
+composer require anper/russian-id
 ```
 
 ## Basic usage
@@ -69,7 +69,7 @@ try {
 ## Test
 
 ``` bash
-$ composer test
+composer test
 ```
 
 ## Contributing
@@ -82,7 +82,7 @@ The MIT License (MIT). Please see [License File](LICENSE.md) for more informatio
 
 [ico-version]: https://img.shields.io/packagist/v/anper/russian-id.svg
 [ico-license]: https://img.shields.io/badge/license-MIT-brightgreen.svg
-[ico-ga]: https://github.com/perevoshchikov/russian-id/actions/workflows/build.yml/badge.svg
+[ico-ga]: https://img.shields.io/github/actions/workflow/status/perevoshchikov/russian-id/build.yml
 
 [link-packagist]: https://packagist.org/packages/anper/russian-id
 [link-ga]: https://github.com/perevoshchikov/russian-id/actions/workflows/build.yml

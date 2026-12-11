@@ -3,11 +3,12 @@
 namespace Anper\RussianId\Tests;
 
 use Anper\RussianId\Ogrnip;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class OgrnipTest extends TestCase
 {
-    public function validOgrnipProvider(): array
+    public static function validOgrnipProvider(): array
     {
         return [
             ['315850060115169'], // orgnip
@@ -15,7 +16,7 @@ class OgrnipTest extends TestCase
         ];
     }
 
-    public function invalidOgrnipProvider(): array
+    public static function invalidOgrnipProvider(): array
     {
         return [
             ['315850060115160'],
@@ -33,6 +34,7 @@ class OgrnipTest extends TestCase
     /**
      * @dataProvider validOgrnipProvider
      */
+    #[DataProvider('validOgrnipProvider')]
     public function testValid($value): void
     {
         $this->assertTrue((new Ogrnip())->__invoke($value));
@@ -41,6 +43,7 @@ class OgrnipTest extends TestCase
     /**
      * @dataProvider invalidOgrnipProvider
      */
+    #[DataProvider('invalidOgrnipProvider')]
     public function testInvalid($value): void
     {
         $this->assertFalse((new Ogrnip())->__invoke($value));

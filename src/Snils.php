@@ -21,8 +21,8 @@ final class Snils
         }
 
         return \is_numeric($snils)
-            && \preg_match('/^\d{11}$/', $snils = (string) $snils)
-            && (int) \mb_substr($snils, -2) === $this->checksum($snils);
+            && \preg_match('/^(\d{11})$/', (string) $snils, $matches)
+            && (int) \mb_substr($matches[1], -2) === $this->checksum($matches[1]);
     }
 
     private function checksum(string $snils): int

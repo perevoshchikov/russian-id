@@ -19,7 +19,7 @@ final class Ogrn
     public function __invoke($ogrn): bool
     {
         return \is_numeric($ogrn)
-            && \preg_match('/^\d{13}$/', $ogrn = (string) $ogrn)
-            && (int) $ogrn[12] === $this->checksum($ogrn, 11);
+            && \preg_match('/^(\d{13})$/', (string) $ogrn, $matches)
+            && (int) $matches[1][12] === $this->checksum($matches[1], 11);
     }
 }

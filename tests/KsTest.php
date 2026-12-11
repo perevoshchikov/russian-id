@@ -3,6 +3,7 @@
 namespace Anper\RussianId\Tests;
 
 use Anper\RussianId\Ks;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class KsTest extends TestCase
@@ -10,14 +11,14 @@ class KsTest extends TestCase
     public const BIK = '044030653';
     public const KS = '30101810500000000653';
 
-    public function validKsProvider(): array
+    public static function validKsProvider(): array
     {
         return [
             [static::BIK, static::KS],
         ];
     }
 
-    public function invalidKsProvider(): array
+    public static function invalidKsProvider(): array
     {
         return [
             ['0', static::KS],
@@ -34,6 +35,7 @@ class KsTest extends TestCase
     /**
      * @dataProvider validKsProvider
      */
+    #[DataProvider('validKsProvider')]
     public function testValid($bik, $ks): void
     {
         $this->assertTrue((new Ks())->__invoke($bik, $ks));
@@ -42,6 +44,7 @@ class KsTest extends TestCase
     /**
      * @dataProvider invalidKsProvider
      */
+    #[DataProvider('invalidKsProvider')]
     public function testInvalid($bik, $ks): void
     {
         $this->assertFalse((new Ks())->__invoke($bik, $ks));

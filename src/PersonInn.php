@@ -29,8 +29,8 @@ final class PersonInn
     public function __invoke($inn): bool
     {
         return \is_numeric($inn)
-            && \preg_match('/^\d{12}$/', $inn = (string) $inn)
-            && (int) $inn[10] === $this->checksum($inn, $this->weights12_1)
-            && (int) $inn[11] === $this->checksum($inn, $this->weights12_2);
+            && \preg_match('/^(\d{12})$/', (string) $inn, $matches)
+            && (int) $matches[1][10] === $this->checksum($matches[1], $this->weights12_1)
+            && (int) $matches[1][11] === $this->checksum($matches[1], $this->weights12_2);
     }
 }

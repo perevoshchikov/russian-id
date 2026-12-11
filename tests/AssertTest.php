@@ -4,11 +4,12 @@ namespace Anper\RussianId\Tests;
 
 use Anper\RussianId\Assert;
 use Anper\RussianId\InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class AssertTest extends TestCase
 {
-    public function validProvider(): array
+    public static function validProvider(): array
     {
         return [
             ['bik', ['044030653']],
@@ -28,7 +29,7 @@ class AssertTest extends TestCase
         ];
     }
 
-    public function invalidProvider(): array
+    public static function invalidProvider(): array
     {
         return [
             ['bik', ['0']],
@@ -53,6 +54,7 @@ class AssertTest extends TestCase
     /**
      * @dataProvider validProvider
      */
+    #[DataProvider('validProvider')]
     public function testValid(string $method, array $args): void
     {
         $this->assertNull(\call_user_func_array([Assert::class, $method], $args));
@@ -61,6 +63,7 @@ class AssertTest extends TestCase
     /**
      * @dataProvider invalidProvider
      */
+    #[DataProvider('invalidProvider')]
     public function testInvalid(string $method, array $args): void
     {
         $this->expectException(InvalidArgumentException::class);

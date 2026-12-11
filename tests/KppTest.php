@@ -3,11 +3,12 @@
 namespace Anper\RussianId\Tests;
 
 use Anper\RussianId\Kpp;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class KppTest extends TestCase
 {
-    public function validKppProvider(): array
+    public static function validKppProvider(): array
     {
         return [
             ['514944513'],
@@ -16,7 +17,7 @@ class KppTest extends TestCase
         ];
     }
 
-    public function invalidKppProvider(): array
+    public static function invalidKppProvider(): array
     {
         return [
             ['123abc'],
@@ -31,6 +32,7 @@ class KppTest extends TestCase
     /**
      * @dataProvider validKppProvider
      */
+    #[DataProvider('validKppProvider')]
     public function testValid($value): void
     {
         $this->assertTrue((new Kpp())->__invoke($value));
@@ -39,6 +41,7 @@ class KppTest extends TestCase
     /**
      * @dataProvider invalidKppProvider
      */
+    #[DataProvider('invalidKppProvider')]
     public function testInvalidKpp($value): void
     {
         $this->assertFalse((new Kpp())->__invoke($value));

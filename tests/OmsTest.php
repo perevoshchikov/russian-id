@@ -3,11 +3,12 @@
 namespace Anper\RussianId\Tests;
 
 use Anper\RussianId\Oms;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class OmsTest extends TestCase
 {
-    public function invalidOmsProvider(): array
+    public static function invalidOmsProvider(): array
     {
         return [
             ['2341998071655740'],
@@ -29,6 +30,7 @@ class OmsTest extends TestCase
     /**
      * @dataProvider invalidOmsProvider
      */
+    #[DataProvider('invalidOmsProvider')]
     public function testInvalid($value): void
     {
         $this->assertFalse((new Oms())->__invoke($value));

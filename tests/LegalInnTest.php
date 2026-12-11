@@ -3,11 +3,12 @@
 namespace Anper\RussianId\Tests;
 
 use Anper\RussianId\LegalInn;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class LegalInnTest extends TestCase
 {
-    public function invalidInnProvider(): array
+    public static function invalidInnProvider(): array
     {
         return [
             ['7830002290'],
@@ -31,6 +32,7 @@ class LegalInnTest extends TestCase
     /**
      * @dataProvider invalidInnProvider
      */
+    #[DataProvider('invalidInnProvider')]
     public function testInvalid($value): void
     {
         $this->assertFalse((new LegalInn())->__invoke($value));
