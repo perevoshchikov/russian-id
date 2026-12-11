@@ -24,7 +24,7 @@ final class LegalInn
     public function __invoke($inn): bool
     {
         return \is_numeric($inn)
-            && \preg_match('/^\d{10}$/', $inn = (string) $inn)
-            && (int) $inn[9] === $this->checksum($inn, $this->weights);
+            && \preg_match('/^(\d{10})$/', (string) $inn, $matches)
+            && (int) $matches[1][9] === $this->checksum($matches[1], $this->weights);
     }
 }

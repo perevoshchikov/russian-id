@@ -6,10 +6,14 @@ trait OgrnChecksumTrait
 {
     private function checksum(string $ogrn, int $div): int
     {
-        $checkSum = \mb_substr($ogrn, 0, $div + 1) % $div;
+        $remainder = 0;
+        $checkDigitIndex = \strlen($ogrn) - 1;
 
-        return $checkSum > 9
-            ? $checkSum % 10
-            : $checkSum;
+        // Считаем остаток по цифрам, чтобы избежать переполнения на 32-битном PHP.
+        for ($i = 0; $i < $checkDigitIndex; $i++) {
+            $remainder = ($remainder * 10 + (int) $ogrn[$i]) % $div;
+        }
+
+        return $remainder % 10;
     }
 }

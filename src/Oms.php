@@ -16,8 +16,9 @@ final class Oms
      */
     public function __invoke($oms): bool
     {
-        return \is_numeric($oms) && \preg_match('/^\d{16}$/', $oms = (string) $oms)
-            && (int) $oms[15] === $this->checksum($oms);
+        return \is_numeric($oms)
+            && \preg_match('/^(\d{16})$/', (string) $oms, $matches)
+            && (int) $matches[1][15] === $this->checksum($matches[1]);
     }
 
     private function checksum(string $oms): int
